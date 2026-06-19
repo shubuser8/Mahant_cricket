@@ -141,6 +141,7 @@ select.field-input option{background:#0d2045;color:white;}
 .upload-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(245,197,24,0.15),rgba(30,77,183,0.15));border:1px solid rgba(245,197,24,0.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold);margin:0 auto 0.9rem;}
 .upload-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.92rem;color:var(--white);margin-bottom:0.25rem;word-break:break-all;}
 .upload-hint{font-size:0.78rem;color:var(--muted);}
+.upload-status-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#4ade80;font-size:0.75rem;font-weight:700;letter-spacing:0.04em;padding:0.3rem 0.9rem;border-radius:50px;margin-top:0.7rem;}
 .progress-track{width:100%;height:8px;background:rgba(255,255,255,0.08);border-radius:50px;overflow:hidden;margin:1rem 0;}
 .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-dark));border-radius:50px;transition:width 0.2s ease;}
 
@@ -195,6 +196,11 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
 .success-msg{font-size:0.93rem;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:2rem;font-weight:300;}
 .trophy-emoji{font-size:3.5rem;display:block;margin-bottom:1.5rem;animation:trophyPulse 2s ease-in-out infinite;}
 @keyframes trophyPulse{0%,100%{transform:scale(1) rotate(-5deg);}50%{transform:scale(1.1) rotate(5deg);}}
+.summary-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:0.5rem 1.3rem;margin:1.5rem 0;text-align:left;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.65rem 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.85rem;}
+.summary-row:last-child{border-bottom:none;}
+.summary-label{color:var(--muted);font-weight:500;flex-shrink:0;}
+.summary-val{color:var(--white);font-weight:700;text-align:right;word-break:break-word;}
 .quote-box{background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.2);border-radius:16px;padding:1.2rem 1.5rem;margin:1.5rem 0 2rem;}
 .quote-box p{font-style:italic;font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.6;}
 .quote-box p::before{content:'"';color:var(--gold);font-size:1.4rem;font-family:Georgia,serif;}
@@ -455,6 +461,9 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
             <div class="upload-icon" style="background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.3);"><i class="fa-solid fa-file-circle-check" style="color:#4ade80;"></i></div>
             <p class="upload-title" id="fileName">video.mp4</p>
             <p class="upload-hint" id="fileSize">0 MB</p>
+            <div class="upload-status-badge" id="uploadStatusBadge" style="display:none;">
+              <i class="fa-solid fa-circle-check"></i> Uploaded Successfully
+            </div>
           </div>
         </div>
         <div class="field-error" id="errVideo">Please select a video file to upload.</div>
@@ -516,6 +525,17 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     <span class="trophy-emoji">🏆</span>
     <h2>Thank You For Joining<br><span class="gold">MAHANT CRICKET ACADEMY</span></h2>
     <p class="success-msg">We have successfully received your details. Our team will contact you regarding upcoming cricket matches and tournament opportunities across Indore. Stay prepared and keep practicing.</p>
+
+    <div class="summary-box" id="summaryBox">
+      <div class="summary-row"><span class="summary-label">👤 Name</span><span class="summary-val" id="sumName"></span></div>
+      <div class="summary-row"><span class="summary-label">📱 Mobile</span><span class="summary-val" id="sumMobile"></span></div>
+      <div class="summary-row"><span class="summary-label">🎂 Age</span><span class="summary-val" id="sumAge"></span></div>
+      <div class="summary-row"><span class="summary-label">🏏 Role</span><span class="summary-val" id="sumRole"></span></div>
+      <div class="summary-row"><span class="summary-label">🎯 Style</span><span class="summary-val" id="sumPlayingRole"></span></div>
+      <div class="summary-row"><span class="summary-label">🏟️ Format</span><span class="summary-val" id="sumFormat"></span></div>
+      <div class="summary-row" id="sumVideoRow"><span class="summary-label">🎬 Video</span><span class="summary-val" id="sumVideo"></span></div>
+    </div>
+
     <div class="quote-box"><p>Champions keep playing until they get it right.</p></div>
     <div class="success-actions">
       <button class="btn-success-primary" onclick="registerAnother()"><i class="fa-solid fa-plus"></i> Register Another Player</button>
@@ -580,6 +600,12 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
       document.getElementById('errVideoChoice').classList.remove('show');
       document.getElementById('videoChoiceGroup').classList.remove('error-outline');
       document.getElementById('errVideoRequired').classList.remove('show');
+
+      if (rb.value === 'Yes' && rb.checked) {
+        setTimeout(() => {
+          document.getElementById('video-upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 250);
+      }
     });
   });
 
@@ -615,9 +641,12 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     document.getElementById('videoChoiceGroup').classList.toggle('error-outline', !videoChoice);
     if (!videoChoice) valid = false;
 
-    // If user chose "Yes", a video must actually be uploaded before submitting
+    // If user chose "Yes", a video must actually be uploaded (not just selected) before submitting
     const errVideoRequired = document.getElementById('errVideoRequired');
-    if (videoChoice === 'Yes' && !selectedVideo) {
+    if (videoChoice === 'Yes' && !videoUploadComplete) {
+      errVideoRequired.textContent = selectedVideo
+        ? '⚠️ Your video is selected but not uploaded yet — click "Upload Video" below first.'
+        : '⚠️ You selected "Yes" — please scroll down and upload your video before submitting.';
       errVideoRequired.classList.add('show');
       document.getElementById('videoChoiceGroup').classList.add('error-outline');
       valid = false;
@@ -626,7 +655,7 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     }
 
     if (!valid) {
-      if (videoChoice === 'Yes' && !selectedVideo) {
+      if (videoChoice === 'Yes' && !videoUploadComplete) {
         document.getElementById('video-upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       return;
@@ -641,6 +670,10 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     spin.style.display = 'block';
 
     // Silent Google Form submission
+    const videoStatus = videoChoice === 'Yes' && videoUploadComplete
+      ? `Yes — ${selectedVideo.name} (${(selectedVideo.size / (1024*1024)).toFixed(2)} MB)`
+      : 'No';
+
     const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdtRqn9ysEbHXf60srwSXTTrC5oUfQM07ECLmX5OcZsM5ADLQ/formResponse';
     const params = new URLSearchParams({
       'entry.255953658':  name,
@@ -656,6 +689,16 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString()
     }).catch(() => {});
+
+    // Populate the saved-response summary shown on the success screen
+    document.getElementById('sumName').textContent        = name;
+    document.getElementById('sumMobile').textContent      = mob;
+    document.getElementById('sumAge').textContent          = age;
+    document.getElementById('sumRole').textContent         = role;
+    document.getElementById('sumPlayingRole').textContent  = playingRole;
+    document.getElementById('sumFormat').textContent       = format;
+    document.getElementById('sumVideo').textContent        = videoStatus;
+    document.getElementById('sumVideoRow').style.display   = videoChoice === 'Yes' ? 'flex' : 'none';
 
     setTimeout(() => showSuccess(), 1600);
   });
@@ -691,9 +734,20 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
     document.querySelectorAll('.field-input').forEach(e => e.classList.remove('error'));
     document.getElementById('formatGroup').classList.remove('error-outline');
+    document.getElementById('videoChoiceGroup').classList.remove('error-outline');
     document.getElementById('btnText').style.display = '';
     document.getElementById('spinner').style.display = 'none';
     document.getElementById('submitBtn').disabled = false;
+
+    // Reset the video upload widget for a fresh registration
+    selectedVideo = null;
+    videoUploadComplete = false;
+    videoInput.value = '';
+    uploadIdle.style.display = '';
+    fileInfoBox.style.display = 'none';
+    document.getElementById('uploadStatusBadge').style.display = 'none';
+    document.getElementById('progressTrack').style.display = 'none';
+    document.getElementById('progressFill').style.width = '0%';
   }
 
   function registerAnother() {
@@ -719,6 +773,7 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
   const fileNameEl  = document.getElementById('fileName');
   const fileSizeEl  = document.getElementById('fileSize');
   let selectedVideo = null;
+  let videoUploadComplete = false;
 
   uploadDrop.addEventListener('click', () => videoInput.click());
 
@@ -752,6 +807,8 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     fileInfoBox.style.display = 'block';
     fileNameEl.textContent = file.name;
     fileSizeEl.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+    videoUploadComplete = false;
+    document.getElementById('uploadStatusBadge').style.display = 'none';
   }
 
   function handleVideoUpload() {
@@ -784,6 +841,10 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
           btn.disabled = false;
           txt.style.display = '';
           spin.style.display = 'none';
+          videoUploadComplete = true;
+          document.getElementById('uploadStatusBadge').style.display = 'inline-flex';
+          document.getElementById('errVideoRequired').classList.remove('show');
+          document.getElementById('videoChoiceGroup').classList.remove('error-outline');
           openUploadPopup();
         }, 350);
       } else {
@@ -798,13 +859,8 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
 
   function closeUploadPopup() {
     document.getElementById('uploadPopup').classList.remove('active');
-    // Reset upload widget for a fresh upload
-    selectedVideo = null;
-    videoInput.value = '';
-    uploadIdle.style.display = '';
-    fileInfoBox.style.display = 'none';
-    document.getElementById('progressTrack').style.display = 'none';
-    document.getElementById('progressFill').style.width = '0%';
+    // Keep the uploaded file showing as confirmation — do NOT clear selectedVideo here.
+    // The user can click the upload box again to choose a different video if needed.
   }
 </script>
 </body>
