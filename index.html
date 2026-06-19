@@ -402,6 +402,21 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
               </div>
               <div class="field-error" id="errFormat">Please select at least one format.</div>
             </div>
+            <div class="field-group">
+              <label class="field-label">Do you want to proceed with uploading a video? <span class="req">*</span></label>
+              <div class="checkbox-group" id="videoChoiceGroup">
+                <label class="checkbox-pill">
+                  <input type="radio" name="videoChoice" value="Yes">
+                  <span><i class="fa-solid fa-circle-check"></i> Yes</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="radio" name="videoChoice" value="No">
+                  <span><i class="fa-solid fa-circle-xmark"></i> No</span>
+                </label>
+              </div>
+              <div class="field-error" id="errVideoChoice">Please let us know if you'd like to upload a video.</div>
+              <div class="field-error" id="errVideoRequired" style="color:#fbbf24;">⚠️ You selected "Yes" — please scroll down and upload your video before submitting.</div>
+            </div>
             <button type="submit" class="btn-submit" id="submitBtn">
               <span id="btnText"><i class="fa-solid fa-cricket-bat-ball"></i> Register Now</span>
               <div class="spinner" id="spinner"></div>
@@ -560,6 +575,14 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     });
   });
 
+  document.querySelectorAll('input[name="videoChoice"]').forEach(rb => {
+    rb.addEventListener('change', () => {
+      document.getElementById('errVideoChoice').classList.remove('show');
+      document.getElementById('videoChoiceGroup').classList.remove('error-outline');
+      document.getElementById('errVideoRequired').classList.remove('show');
+    });
+  });
+
   // Form submit
   document.getElementById('regForm').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -585,7 +608,29 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     document.getElementById('errFormat').classList.toggle('show', formatChecked.length === 0);
     document.getElementById('formatGroup').classList.toggle('error-outline', formatChecked.length === 0);
     if (formatChecked.length === 0) valid = false;
-    if (!valid) return;
+
+    const videoChoiceEl = document.querySelector('input[name="videoChoice"]:checked');
+    const videoChoice = videoChoiceEl ? videoChoiceEl.value : '';
+    document.getElementById('errVideoChoice').classList.toggle('show', !videoChoice);
+    document.getElementById('videoChoiceGroup').classList.toggle('error-outline', !videoChoice);
+    if (!videoChoice) valid = false;
+
+    // If user chose "Yes", a video must actually be uploaded before submitting
+    const errVideoRequired = document.getElementById('errVideoRequired');
+    if (videoChoice === 'Yes' && !selectedVideo) {
+      errVideoRequired.classList.add('show');
+      document.getElementById('videoChoiceGroup').classList.add('error-outline');
+      valid = false;
+    } else {
+      errVideoRequired.classList.remove('show');
+    }
+
+    if (!valid) {
+      if (videoChoice === 'Yes' && !selectedVideo) {
+        document.getElementById('video-upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
 
     // Loading state
     const btn  = document.getElementById('submitBtn');
