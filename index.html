@@ -169,6 +169,28 @@ select.field-input option{background:#0d2045;color:white;}
 .t-name{font-weight:600;font-size:0.88rem;}
 .t-role{font-size:0.75rem;color:var(--muted);}
 
+/* ── Tournament Contact ── */
+.tournament-contact-section{background:linear-gradient(180deg,#0d2045 0%,var(--navy) 100%);}
+.tournament-contact-grid{display:flex;justify-content:center;margin-top:3rem;}.tournament-card{max-width:480px;width:100%;}
+.tournament-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:2rem;position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;}
+.tournament-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));}
+.tournament-card:last-child::before{background:linear-gradient(90deg,var(--blue),var(--sky));}
+.tournament-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,0.25);border-color:rgba(255,255,255,0.18);}
+.tournament-card-header{text-align:center;margin-bottom:1.5rem;}
+.tournament-role-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.3);color:var(--gold);font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:50px;margin-bottom:1.1rem;}
+.tournament-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy);font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;margin:0 auto 0.9rem;box-shadow:0 8px 24px rgba(245,197,24,0.3);}
+.tournament-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:0.5rem;color:var(--white);}
+.tournament-card-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+.tournament-contacts{display:flex;flex-direction:column;gap:0.7rem;}
+.tournament-contact-btn{display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:0.8rem 1.1rem;color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.85rem;font-weight:500;transition:all 0.2s;}
+.tournament-contact-btn:hover{background:rgba(245,197,24,0.1);border-color:rgba(245,197,24,0.3);color:var(--gold);}
+.tournament-contact-btn i{width:16px;color:var(--gold);flex-shrink:0;}
+
+.tournament-info-strip{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:3rem;padding:1.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;}
+.info-strip-item{display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:500;}
+.info-strip-item i{color:var(--gold);font-size:0.9rem;}
+@media(max-width:768px){.tournament-info-strip{gap:1rem;}}
+
 /* ── Footer ── */
 footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);padding:3rem 2rem;}
 .footer-inner{max-width:700px;margin:0 auto;text-align:center;}
@@ -408,21 +430,7 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
               </div>
               <div class="field-error" id="errFormat">Please select at least one format.</div>
             </div>
-            <div class="field-group">
-              <label class="field-label">Do you want to proceed with uploading a video? <span class="req">*</span></label>
-              <div class="checkbox-group" id="videoChoiceGroup">
-                <label class="checkbox-pill">
-                  <input type="radio" name="videoChoice" value="Yes">
-                  <span><i class="fa-solid fa-circle-check"></i> Yes</span>
-                </label>
-                <label class="checkbox-pill">
-                  <input type="radio" name="videoChoice" value="No">
-                  <span><i class="fa-solid fa-circle-xmark"></i> No</span>
-                </label>
-              </div>
-              <div class="field-error" id="errVideoChoice">Please let us know if you'd like to upload a video.</div>
-              <div class="field-error" id="errVideoRequired" style="color:#fbbf24;">⚠️ You selected "Yes" — please scroll down and upload your video before submitting.</div>
-            </div>
+
             <button type="submit" class="btn-submit" id="submitBtn">
               <span id="btnText"><i class="fa-solid fa-cricket-bat-ball"></i> Register Now</span>
               <div class="spinner" id="spinner"></div>
@@ -497,6 +505,48 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
 </section>
 
 <!-- ── Footer ── -->
+<!-- ── Tournament Contact ── -->
+<section class="section tournament-contact-section" id="tournament-contact">
+  <div class="section-inner">
+    <div class="fade-in" style="text-align:center;">
+      <div class="section-eyebrow"><i class="fa-solid fa-handshake"></i> Get In Touch</div>
+      <h2 class="section-title">Have Tournament Information <span class="gold">to Share?</span></h2>
+      <p class="section-sub" style="margin:0 auto;">If you would like to share information about any cricket tournament, league, or event, please get in touch with our Founder or President.</p>
+    </div>
+
+    <div class="tournament-contact-grid fade-in">
+      <!-- Founder Card -->
+      <div class="tournament-card">
+        <div class="tournament-card-header">
+          <div class="tournament-role-badge"><i class="fa-solid fa-crown"></i> Founder</div>
+          <div class="tournament-avatar">AM</div>
+          <h3 class="tournament-name">Anant Mahant</h3>
+          <p class="tournament-card-desc">For tournament partnerships, sponsorship opportunities, and strategic discussions.</p>
+        </div>
+        <div class="tournament-contacts">
+          <a href="tel:+917805886350" class="tournament-contact-btn">
+            <i class="fa-solid fa-phone"></i>
+            <span>+91 78058 86350</span>
+          </a>
+          <a href="mailto:anantmahant51@gmail.com" class="tournament-contact-btn">
+            <i class="fa-solid fa-envelope"></i>
+            <span>anantmahant51@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Info strip -->
+    <div class="fade-in tournament-info-strip">
+      <div class="info-strip-item"><i class="fa-solid fa-trophy"></i><span>Cricket Tournaments</span></div>
+      <div class="info-strip-item"><i class="fa-solid fa-handshake"></i><span>Sponsorships</span></div>
+      <div class="info-strip-item"><i class="fa-solid fa-people-group"></i><span>Partnerships</span></div>
+      <div class="info-strip-item"><i class="fa-solid fa-calendar-days"></i><span>Events & Leagues</span></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-brand-row">
@@ -595,19 +645,6 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     });
   });
 
-  document.querySelectorAll('input[name="videoChoice"]').forEach(rb => {
-    rb.addEventListener('change', () => {
-      document.getElementById('errVideoChoice').classList.remove('show');
-      document.getElementById('videoChoiceGroup').classList.remove('error-outline');
-      document.getElementById('errVideoRequired').classList.remove('show');
-
-      if (rb.value === 'Yes' && rb.checked) {
-        setTimeout(() => {
-          document.getElementById('video-upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 250);
-      }
-    });
-  });
 
   // Form submit
   document.getElementById('regForm').addEventListener('submit', function(e) {
@@ -635,31 +672,7 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     document.getElementById('formatGroup').classList.toggle('error-outline', formatChecked.length === 0);
     if (formatChecked.length === 0) valid = false;
 
-    const videoChoiceEl = document.querySelector('input[name="videoChoice"]:checked');
-    const videoChoice = videoChoiceEl ? videoChoiceEl.value : '';
-    document.getElementById('errVideoChoice').classList.toggle('show', !videoChoice);
-    document.getElementById('videoChoiceGroup').classList.toggle('error-outline', !videoChoice);
-    if (!videoChoice) valid = false;
-
-    // If user chose "Yes", a video must actually be uploaded (not just selected) before submitting
-    const errVideoRequired = document.getElementById('errVideoRequired');
-    if (videoChoice === 'Yes' && !videoUploadComplete) {
-      errVideoRequired.textContent = selectedVideo
-        ? '⚠️ Your video is selected but not uploaded yet — click "Upload Video" below first.'
-        : '⚠️ You selected "Yes" — please scroll down and upload your video before submitting.';
-      errVideoRequired.classList.add('show');
-      document.getElementById('videoChoiceGroup').classList.add('error-outline');
-      valid = false;
-    } else {
-      errVideoRequired.classList.remove('show');
-    }
-
-    if (!valid) {
-      if (videoChoice === 'Yes' && !videoUploadComplete) {
-        document.getElementById('video-upload').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      return;
-    }
+    if (!valid) return;
 
     // Loading state
     const btn  = document.getElementById('submitBtn');
@@ -670,10 +683,6 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     spin.style.display = 'block';
 
     // Silent Google Form submission
-    const videoStatus = videoChoice === 'Yes' && videoUploadComplete
-      ? `Yes — ${selectedVideo.name} (${(selectedVideo.size / (1024*1024)).toFixed(2)} MB)`
-      : 'No';
-
     const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdtRqn9ysEbHXf60srwSXTTrC5oUfQM07ECLmX5OcZsM5ADLQ/formResponse';
     const params = new URLSearchParams({
       'entry.255953658':  name,
@@ -691,6 +700,9 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     }).catch(() => {});
 
     // Populate the saved-response summary shown on the success screen
+    const videoStatus = selectedVideo && videoUploadComplete
+      ? `${selectedVideo.name} (${(selectedVideo.size / (1024*1024)).toFixed(2)} MB) — Uploaded`
+      : 'Not Uploaded';
     document.getElementById('sumName').textContent        = name;
     document.getElementById('sumMobile').textContent      = mob;
     document.getElementById('sumAge').textContent          = age;
@@ -698,7 +710,7 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     document.getElementById('sumPlayingRole').textContent  = playingRole;
     document.getElementById('sumFormat').textContent       = format;
     document.getElementById('sumVideo').textContent        = videoStatus;
-    document.getElementById('sumVideoRow').style.display   = videoChoice === 'Yes' ? 'flex' : 'none';
+    document.getElementById('sumVideoRow').style.display   = (selectedVideo && videoUploadComplete) ? 'flex' : 'none';
 
     setTimeout(() => showSuccess(), 1600);
   });
@@ -734,7 +746,6 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
     document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
     document.querySelectorAll('.field-input').forEach(e => e.classList.remove('error'));
     document.getElementById('formatGroup').classList.remove('error-outline');
-    document.getElementById('videoChoiceGroup').classList.remove('error-outline');
     document.getElementById('btnText').style.display = '';
     document.getElementById('spinner').style.display = 'none';
     document.getElementById('submitBtn').disabled = false;
@@ -843,8 +854,6 @@ footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);pa
           spin.style.display = 'none';
           videoUploadComplete = true;
           document.getElementById('uploadStatusBadge').style.display = 'inline-flex';
-          document.getElementById('errVideoRequired').classList.remove('show');
-          document.getElementById('videoChoiceGroup').classList.remove('error-outline');
           openUploadPopup();
         }, 350);
       } else {
